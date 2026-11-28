@@ -1,0 +1,14 @@
+#!/bin/bash
+# Unload prior sysmetrics daemons before replacing files.
+
+set -euo pipefail
+
+LABEL="com.github.munkireport.sysmetrics"
+OLD_LABEL="com.krystal.sysmetrics"
+
+launchctl bootout "system/${LABEL}" 2>/dev/null || true
+launchctl bootout "system/${OLD_LABEL}" 2>/dev/null || true
+rm -f "/Library/LaunchDaemons/${OLD_LABEL}.plist"
+rm -rf /usr/local/sysmetrics
+
+exit 0
